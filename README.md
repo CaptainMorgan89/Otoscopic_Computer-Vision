@@ -35,7 +35,7 @@ This is the software part of my dissertation on computer-aided diagnosis in otol
 | Architecture | MobileNetV2, fine-tuned (regularised fine-tuning) |
 | Dataset version | five-class otoscopy dataset |
 | Input | 224 × 224 RGB |
-| Preprocessing | Resize → Gaussian blur (kernel 3, sigma 0.8) → ImageNet normalisation |
+| Preprocessing | Resize 224×224 → light Gaussian blur → normalisation (ImageNet mean/std) |
 | Export format | TorchScript (`model.pt`), so no architecture code is needed to run it |
 
 ### Test results (754 test images)
