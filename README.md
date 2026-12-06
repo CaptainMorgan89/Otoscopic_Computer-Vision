@@ -1,44 +1,42 @@
-Otoscopic Image Classifier
+# Otoscopy prototype (software part of the dissertation)
 
-A deep learning model and a small local desktop app that classify otoscopic (eardrum) photos into five conditions and show the probability of each one.
+A small local web app. It takes otoscopic photos and shows the most likely condition with its probability.
+It uses the network trained in the notebook. It is a research prototype, not a medical device.
+It runs on this computer only (127.0.0.1) and does not save the photos.
 
-This is the software part of my dissertation on computer-aided diagnosis in otology.
+## Folder
 
-Research prototype, not a medical device. The output is a computer suggestion for study purposes. It does not replace an examination by a doctor.
+    software/
+      webapp.py             the program: local web server and the page in the browser
+      predictor.py          loads the model, same preprocessing as the notebook
+      parity_check.py       checks that software and notebook give the same answers
+      build_exe.bat         builds OtoscopyPrototype.exe with the help of some commands
+      export/               model.pt, model_config.json, test_predictions.csv  (written by Cell 8b)
 
-What it does
-Takes one or many otoscopic photos (JPG, PNG, BMP, TIFF, WebP).
-Shows the most likely condition, its probability, and the ranking of all classes.
-Says "not sure" when the top probability is below a confidence threshold (0.60 by default, adjustable in the page).
-Lets you download all results as a CSV file.
-Runs fully on your computer (127.0.0.1). Photos are not saved and nothing is sent over the internet.
-Classes
-Class	Shown as
-Acute_Otitis_Media	Acute Otitis Media
-Cerumen_Impaction	Cerumen impaction and earwax plug
-Chronic_Otitis_Media	Chronic Otitis Media
-Myringosclerosis	Myringosclerosis
-Normal	Normal
-The model
-	
-Architecture	MobileNetV2, fine-tuned (regularised fine-tuning)
-Dataset version	five-class otoscopy dataset
-Input	224 × 224 RGB
-Preprocessing	Resize → Gaussian blur (kernel 3, sigma 0.8) → ImageNet normalisation
-Export format	TorchScript (model.pt), so no architecture code is needed to run it
-Test results (754 test images)
-Metric	Value
-Balanced accuracy	0.898
-Macro F1	0.876
-Macro AUC	0.969
-Macro precision	0.873
-How the data was handled
 
-The notebook is built to avoid data leakage:
+## Run it
 
-Integrity check and image fingerprints (MD5).
-Exact duplicates found with MD5.
-Near-duplicates found with CNN embeddings and cosine similarity, then grouped.
-One split, stratified and grouped (70% train / 15% validation / 15% test), so look-alike photos never end up in different sets.
-Several networks compared on the single split, then with group-aware 5-fold cross-validation.
-The chosen network is evaluated on the test set and exported for the software.
+1. In the notebook run Cell 8a, then Cell 8b (Otoscopic_Computer_Vision_v14.ipynb)
+2. It creates 3 files ( model.pt / model_config.json / test_predictions.csv)
+3. We put these 3 files inside a folder named export in the same folder with our web application.
+
+
+Our Web Application has 3 files also (parity_check.py / predictor.py / webapp.py )
+
+## Make the .exe
+
+1. How to find the path of the executable file inside python, we run inside our terminal
+    python -c "import sys; print(sys.executable)"  
+
+2. Then we go to the folder with cd /d C:\Users\agkap\Desktop\Disseration\Software_build (in our case)
+
+3. We Build the .exe file with the following command
+   .\build_exe.bat "C:\Users\agkap\Desktop\Disseration\Software_build\.venv\Scripts\python.exe"
+
+   We wait 5-10 minutes.........
+
+2. The program is in dist\OtoscopyPrototype. Double-click OtoscopyPrototype.exe.
+3. To use it on another Windows computer, zip the whole dist\OtoscopyPrototype folder and unzip it there.
+   Python is not needed on that computer. Windows may show "Windows protected your PC": click More info, then Run anyway.
+
+
