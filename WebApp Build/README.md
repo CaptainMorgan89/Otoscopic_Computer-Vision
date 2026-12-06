@@ -1,4 +1,4 @@
-# Otoscopy prototype (software part of the dissertation)
+# Otoscopy prototype (software part)
 
 A small local web app. It takes otoscopic photos and shows the most likely condition with its probability.
 It uses the network trained in the notebook. It is a research prototype, not a medical device.
